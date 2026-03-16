@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card auth-shell" id="auth-view">
+        <p class="eyebrow">Job Tracker</p>
+        <h1>Track applications with role-based access.</h1>
+        <p class="subtitle">
+          Sign up, sign in, and manage job applications with clean permissions for admins,
+          managers, and users.
+        </p>
+
+        <div class="auth-grid">
+          <form id="signup-form" class="auth-form">
+            <h2>Create account</h2>
+            <input id="signup-name" type="text" placeholder="Full name" autocomplete="name" required />
+            <input id="signup-email" type="email" placeholder="Email address" autocomplete="email" required />
+            <input
+              id="signup-password"
+              type="password"
+              placeholder="Password (8+ characters)"
+              autocomplete="new-password"
+              required
+            />
+            <button type="submit">Sign Up</button>
+            <p class="form-hint">The first account created becomes an admin automatically.</p>
+          </form>
+
+          <form id="signin-form" class="auth-form">
+            <h2>Sign in</h2>
+            <input id="signin-email" type="email" placeholder="Email address" autocomplete="email" required />
+            <input
+              id="signin-password"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="submit">Sign In</button>
+            <p class="form-hint">Admins can see all users and entries. Managers can see all entries.</p>
+          </form>
+        </div>
+
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section class="card dashboard hidden" id="dashboard-view">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Job Tracker</p>
+            <h1 id="dashboard-title">Welcome back.</h1>
+            <p id="dashboard-subtitle" class="subtitle">Manage your applications in one place.</p>
+          </div>
+          <button id="logout-button" type="button" class="secondary-button">Log Out</button>
+        </div>
+
+        <form id="application-form" class="application-form">
+          <input id="company-input" name="companyName" type="text" placeholder="Company name" required />
+          <input id="title-input" name="jobTitle" type="text" placeholder="Job title" required />
+          <select id="status-input" name="applicationStatus">
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <input id="date-input" name="dateApplied" type="date" />
+          <button type="submit">Add Application</button>
+        </form>
+
+        <p id="dashboard-message" class="message" aria-live="polite"></p>
+
+        <section class="panel hidden" id="users-panel">
+          <div class="panel-header">
+            <h2>Users</h2>
+            <p>Admin-only view for reviewing accounts and roles.</p>
+          </div>
+          <ul id="user-list" class="user-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Applications</h2>
+            <p id="applications-caption">Only your entries are shown.</p>
+          </div>
+          <ul id="application-list" class="application-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
